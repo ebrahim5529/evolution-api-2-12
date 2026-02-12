@@ -1,0 +1,105 @@
+modules = ["nodejs-20", "bash", "python-3.11", "postgresql-16"]
+[agent]
+expertMode = true
+integrations = ["github:1.0.0"]
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+SERVER_NAME = "evolution"
+SERVER_TYPE = "http"
+SERVER_PORT = "5000"
+SERVER_URL = "http://localhost:5000"
+SERVER_DISABLE_DOCS = "false"
+SERVER_DISABLE_MANAGER = "false"
+CORS_ORIGIN = "*"
+CORS_METHODS = "POST,GET,PUT,DELETE"
+CORS_CREDENTIALS = "true"
+DATABASE_PROVIDER = "postgresql"
+DATABASE_CONNECTION_CLIENT_NAME = "evolution"
+DATABASE_SAVE_DATA_INSTANCE = "true"
+DATABASE_SAVE_DATA_NEW_MESSAGE = "true"
+DATABASE_SAVE_MESSAGE_UPDATE = "true"
+DATABASE_SAVE_DATA_CONTACTS = "true"
+DATABASE_SAVE_DATA_CHATS = "true"
+DATABASE_SAVE_DATA_HISTORIC = "true"
+DATABASE_SAVE_DATA_LABELS = "true"
+DATABASE_SAVE_IS_ON_WHATSAPP = "true"
+DATABASE_SAVE_IS_ON_WHATSAPP_DAYS = "7"
+DATABASE_DELETE_MESSAGE = "false"
+CACHE_REDIS_ENABLED = "false"
+CACHE_LOCAL_ENABLED = "true"
+CACHE_LOCAL_TTL = "86400"
+AUTHENTICATION_API_KEY = "CHANGE_THIS_KEY_IN_PRODUCTION"
+AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES = "false"
+LOG_LEVEL = "ERROR,WARN,DEBUG,INFO,LOG"
+LOG_COLOR = "true"
+LOG_BAILEYS = "error"
+DEL_INSTANCE = "false"
+DEL_TEMP_INSTANCES = "true"
+LANGUAGE = "en"
+WEBHOOK_GLOBAL_ENABLED = "false"
+WEBSOCKET_ENABLED = "true"
+WEBSOCKET_GLOBAL_EVENTS = "true"
+RABBITMQ_ENABLED = "false"
+NATS_ENABLED = "false"
+SQS_ENABLED = "false"
+PUSHER_ENABLED = "false"
+QRCODE_LIMIT = "30"
+QRCODE_COLOR = "#198754"
+CONFIG_SESSION_PHONE_CLIENT = "Evolution API"
+CONFIG_SESSION_PHONE_NAME = "Chrome"
+TYPEBOT_ENABLED = "false"
+CHATWOOT_ENABLED = "false"
+OPENAI_ENABLED = "false"
+DIFY_ENABLED = "false"
+N8N_ENABLED = "false"
+EVOAI_ENABLED = "false"
+FLOWISE_ENABLED = "false"
+S3_ENABLED = "false"
+PROMETHEUS_METRICS = "false"
+TELEMETRY_ENABLED = "true"
+PROVIDER_ENABLED = "false"
+EVENT_EMITTER_MAX_LISTENERS = "50"
+DATABASE_CONNECTION_URI = "postgresql://postgres:password@helium/heliumdb?sslmode=disable"
+JWT_SECRET = "evolution-api-saas-jwt-secret-2024-change-in-production"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Evolution API Server"
+
+[[workflows.workflow]]
+name = "Evolution API Server"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev:server"
+waitForPort = 5000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["npm", "run", "start:prod"]
+build = ["npm", "run", "build"]
