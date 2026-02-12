@@ -4,7 +4,7 @@ Baileys
 /dist
 /node_modules
 
-/Docker/.env
+
 
 # Logs
 logs/**.json
@@ -15,8 +15,6 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 
-/docker-compose-data
-/docker-data
 
 # Package
 /yarn.lock
@@ -35,9 +33,9 @@ lerna-debug.log*
 /instances/*
 !/instances/.gitkeep
 /test/
-/src/env.yml
+
 /store
-*.env
+
 
 /temp/*
 
